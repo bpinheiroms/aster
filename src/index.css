@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  /* Refined dark mode — charcoal/graphite, not pure black */
+  --color-bg: #1a1a1e;
+  --color-bg-elevated: #212126;
+  --color-bg-surface: #27272c;
+  --color-card: #232328;
+  --color-card-hover: #2a2a30;
+  --color-card-border: rgba(255, 255, 255, 0.08);
+  --color-panel-border: rgba(255, 255, 255, 0.05);
+  --color-text: #f0f0f2;
+  --color-text-secondary: #9b9ba4;
+  --color-text-tertiary: #5c5c66;
+
+  /* Severity palette — refined & legible */
+  --color-severity-critical: #f43f5e;
+  --color-severity-high: #fb923c;
+  --color-severity-medium: #facc15;
+  --color-severity-low: #60a5fa;
+  --color-severity-info: #71717a;
+
+  /* Accent — cool emerald */
+  --color-accent: #34d399;
+  --color-accent-muted: #10b981;
+  --color-accent-dim: rgba(52, 211, 153, 0.12);
+
+  /* Glass */
+  --color-glass: rgba(35, 35, 40, 0.65);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: #000;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ─── Glassmorphism utility ─────────────────────────────────────────────── */
+.glass {
+  background: var(--color-glass);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid var(--color-glass-border);
+}
+
+.glass-subtle {
+  background: rgba(35, 35, 40, 0.45);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Animations ────────────────────────────────────────────────────────── */
+@keyframes scan-line {
+  0% { top: 0; opacity: 1; }
+  100% { top: 100%; opacity: 0.3; }
+}
+
+.animate-scan-line {
+  animation: scan-line 2.5s ease-in-out infinite;
+}
+
+@keyframes progress-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(52, 211, 153, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(52, 211, 153, 0.4); }
+}
+
+.progress-bar-glow {
+  animation: progress-glow 2s ease-in-out infinite;
+}
+
+@keyframes ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-ring-spin {
+  animation: ring-spin 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+/* ─── Log zebra striping ────────────────────────────────────────────────── */
+.log-entry:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.015);
+}
+
+/* ─── Tooltip ───────────────────────────────────────────────────────────── */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 50;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--color-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-glass-border);
+  color: var(--color-text);
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Circular progress ring ────────────────────────────────────────────── */
+.progress-ring-track {
+  stroke: rgba(255, 255, 255, 0.06);
+  fill: none;
+}
+
+.progress-ring-fill {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease;
+  filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.3));
+}
+
+/* ─── Gradient button ───────────────────────────────────────────────────── */
+.btn-gradient {
+  background: linear-gradient(135deg, var(--color-accent-muted), var(--color-accent));
+  color: #111;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-gradient:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 4px 16px rgba(52, 211, 153, 0.25);
+}
+
+/* ─── Tabular numbers for stats ─────────────────────────────────────────── */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

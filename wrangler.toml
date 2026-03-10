@@ -1,0 +1,49 @@
+name = "aster"
+main = "server/worker.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ─── D1 Database ────────────────────────────────────────────────────────────
+[[d1_databases]]
+binding = "DB"
+database_name = "aster-db"
+database_id = "" # Fill after: wrangler d1 create aster-db
+migrations_dir = "server/db/migrations"
+
+# ─── R2 Bucket (screenshots + reports) ──────────────────────────────────────
+[[r2_buckets]]
+binding = "SCREENSHOTS"
+bucket_name = "aster-screenshots"
+
+# ─── Queue (scan job dispatch) ──────────────────────────────────────────────
+[[queues.producers]]
+queue = "scan-queue"
+binding = "SCAN_QUEUE"
+
+[[queues.consumers]]
+queue = "scan-queue"
+max_batch_size = 1
+max_retries = 1
+max_batch_timeout = 0
+
+# ─── Durable Objects (long-running browser scans) ───────────────────────────
+[durable_objects]
+bindings = [
+  { name = "SCAN_DO", class_name = "ScanDurableObject" },
+]
+
+[[migrations]]
+tag = "v1"
+new_classes = ["ScanDurableObject"]
+
+# ─── Browser Rendering (Puppeteer) ─────────────────────────────────────────
+[browser]
+binding = "BROWSER"
+
+# ─── Environment Variables ──────────────────────────────────────────────────
+# Secrets (set via: wrangler secret put <NAME>)
+# - OPENROUTER_API_KEY
+
+# ─── Dev overrides ──────────────────────────────────────────────────────────
+[dev]
+port = 3001
